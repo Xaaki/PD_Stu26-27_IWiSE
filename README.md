@@ -70,4 +70,12 @@ streamlit run app.py
 - **Raport out-of-fold**: `macro-F1 = 0.9938`, `balanced accuracy = 0.9931` (tylko 4 pomyłki graniczne na 2000 przypadków). Najsłabsza klasa: `PIP_0SYS_4ENG_2WEP` (`F1 = 0.9722`, `support = 36`, ROC OvR `AUC = 0.9859` w `ml/roc.png`).
 - **Zamrożony model (`ml/model.joblib`, `ml/model_info.json`)**: wybrano `DecisionTreeClassifier(criterion="gini", max_depth=5, min_samples_leaf=1, random_state=42)` (rzeczywista głębokość `5`, `14` liści). Przy remisie `macro-F1` w CV wybrano najprostsze drzewo (najmniejsze `max_depth = 5`), które w pełni odtwarza strukturę reguł bez zbędnego rozrostu i ryzyka przeuczenia.
 
+### Zadanie Z6 — Końcowy test, przedziały ufności i `results.json` (Kamień milowy B)
+- **`ml/ocena.py`**: jednokrotna końcowa ocena zamrożonego modelu z Z5 (`drzewo`) oraz `DummyClassifier(strategy="most_frequent")` na zbiorze testowym (`n = 500`, bez ponownego strojenia):
+  - **Drzewo (Z5):** `accuracy = 0.9980`, `balanced_accuracy = 0.9990`, `macro-F1 = 0.9919` (`95% CI: [0.9628, 1.0000]`, 1000 losowań bootstrap, ziarno `42`), `AUC OvR = 0.9994` (CV z Z5: `0.9938`).
+  - **DummyClassifier:** `accuracy = 0.3460`, `balanced_accuracy = 0.0833`, `macro-F1 = 0.0428` (`95% CI: [0.0392, 0.0464]`).
+- **Porównanie w parach:** różnica `macro-F1 = 0.9491` (`95% CI: [0.9194, 0.9596]`), dokładny test McNemara `b = 326`, `c = 0`, `p = 1.463e-98` (`α = 0.05`).
+- **Kontrakt `ml/results.json`:** zweryfikowany skryptem `ml/sprawdz_results.py` (`schema_version = 1.0`, jawne `label_source = "rule_engine"`, `limitations` oraz `missing_reasons` dla pól `null`).
+
+
 

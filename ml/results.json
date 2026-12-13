@@ -1,0 +1,648 @@
+{
+  "schema_version": "1.0",
+  "project": "elite_dangerous_pip",
+  "label_source": "rule_engine",
+  "limitations": [
+    "Etykiety pochodzą z własnego silnika regułowego (label_source='rule_engine'), więc wyniki mierzą wierność odtwarzania reguł, a nie ich trafność merytoryczną w grze (walidacja ekspercka).",
+    "Brak szumu etykiet (szum=0.0) oraz deterministyczna natura reguł skutkują bardzo wysokimi wartościami metryk.",
+    "Część klas w zbiorze testowym ma małą liczebność (np. PIP_2SYS_0ENG_4WEP: support=5, PIP_2SYS_1ENG_3WEP: support=6), co zwiększa zmienność estymacji ich metryk i szerokość przedziału ufności.",
+    "Reguły krańcowe R16_KRAŃCOWA_TARCZA i R17_KRAŃCOWY_DYSTANS są przesłonięte w silniku przez wcześniejsze reguły R1/R2 oraz R5/R6 i nie występują w danych."
+  ],
+  "split": {
+    "file": "ml/podzial.json",
+    "seed": 42,
+    "test_size": 0.2,
+    "grouped": true,
+    "stratified": true,
+    "n_train": 2000,
+    "n_test": 500
+  },
+  "classes": [
+    "PIP_0SYS_4ENG_2WEP",
+    "PIP_1SYS_1ENG_4WEP",
+    "PIP_1SYS_4ENG_1WEP",
+    "PIP_2SYS_0ENG_4WEP",
+    "PIP_2SYS_1ENG_3WEP",
+    "PIP_2SYS_2ENG_2WEP",
+    "PIP_2SYS_3ENG_1WEP",
+    "PIP_2SYS_4ENG_0WEP",
+    "PIP_3SYS_1ENG_2WEP",
+    "PIP_3SYS_2ENG_1WEP",
+    "PIP_3SYS_3ENG_0WEP",
+    "PIP_4SYS_1ENG_1WEP"
+  ],
+  "models": [
+    {
+      "name": "drzewo",
+      "evaluation_set": "test",
+      "metrics": {
+        "accuracy": 0.998,
+        "balanced_accuracy": 0.999,
+        "f1_macro": 0.9919,
+        "roc_auc_ovr_macro": 0.9994,
+        "cv_f1_macro": 0.9938,
+        "expert_validation_accuracy": null
+      },
+      "missing_reasons": {
+        "expert_validation_accuracy": "Brak niezależnych etykiet eksperta; dane mają label_source='rule_engine'."
+      },
+      "per_class": [
+        {
+          "class": "PIP_0SYS_4ENG_2WEP",
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "support": 9
+        },
+        {
+          "class": "PIP_1SYS_1ENG_4WEP",
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "support": 48
+        },
+        {
+          "class": "PIP_1SYS_4ENG_1WEP",
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "support": 60
+        },
+        {
+          "class": "PIP_2SYS_0ENG_4WEP",
+          "precision": 0.8333,
+          "recall": 1.0,
+          "specificity": 0.998,
+          "f1": 0.9091,
+          "support": 5
+        },
+        {
+          "class": "PIP_2SYS_1ENG_3WEP",
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        {
+          "class": "PIP_2SYS_2ENG_2WEP",
+          "precision": 1.0,
+          "recall": 0.9881,
+          "specificity": 1.0,
+          "f1": 0.994,
+          "support": 84
+        },
+        {
+          "class": "PIP_2SYS_3ENG_1WEP",
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "support": 28
+        },
+        {
+          "class": "PIP_2SYS_4ENG_0WEP",
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "support": 173
+        },
+        {
+          "class": "PIP_3SYS_1ENG_2WEP",
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "support": 30
+        },
+        {
+          "class": "PIP_3SYS_2ENG_1WEP",
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "support": 12
+        },
+        {
+          "class": "PIP_3SYS_3ENG_0WEP",
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "support": 22
+        },
+        {
+          "class": "PIP_4SYS_1ENG_1WEP",
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "support": 23
+        }
+      ],
+      "confusion_matrix": [
+        [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          48,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          83,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          173,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          22,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          23
+        ]
+      ],
+      "confidence_intervals": {
+        "f1_macro": {
+          "low": 0.9628,
+          "high": 1.0,
+          "level": 0.95,
+          "n_resamples": 1000,
+          "seed": 42,
+          "method": "percentile_bootstrap"
+        }
+      }
+    },
+    {
+      "name": "dummy",
+      "evaluation_set": "test",
+      "metrics": {
+        "accuracy": 0.346,
+        "balanced_accuracy": 0.0833,
+        "f1_macro": 0.0428,
+        "roc_auc_ovr_macro": 0.5,
+        "cv_f1_macro": null,
+        "expert_validation_accuracy": null
+      },
+      "missing_reasons": {
+        "expert_validation_accuracy": "Brak niezależnych etykiet eksperta; dane mają label_source='rule_engine'.",
+        "cv_f1_macro": "Model bazowy DummyClassifier nie był strojony w walidacji krzyżowej Z5."
+      },
+      "per_class": [
+        {
+          "class": "PIP_0SYS_4ENG_2WEP",
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "support": 9
+        },
+        {
+          "class": "PIP_1SYS_1ENG_4WEP",
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "support": 48
+        },
+        {
+          "class": "PIP_1SYS_4ENG_1WEP",
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "support": 60
+        },
+        {
+          "class": "PIP_2SYS_0ENG_4WEP",
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        {
+          "class": "PIP_2SYS_1ENG_3WEP",
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "support": 6
+        },
+        {
+          "class": "PIP_2SYS_2ENG_2WEP",
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "support": 84
+        },
+        {
+          "class": "PIP_2SYS_3ENG_1WEP",
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "support": 28
+        },
+        {
+          "class": "PIP_2SYS_4ENG_0WEP",
+          "precision": 0.346,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 0.5141,
+          "support": 173
+        },
+        {
+          "class": "PIP_3SYS_1ENG_2WEP",
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "support": 30
+        },
+        {
+          "class": "PIP_3SYS_2ENG_1WEP",
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "support": 12
+        },
+        {
+          "class": "PIP_3SYS_3ENG_0WEP",
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "support": 22
+        },
+        {
+          "class": "PIP_4SYS_1ENG_1WEP",
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "support": 23
+        }
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          60,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          84,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          173,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          22,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          23,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "confidence_intervals": {
+        "f1_macro": {
+          "low": 0.0392,
+          "high": 0.0464,
+          "level": 0.95,
+          "n_resamples": 1000,
+          "seed": 42,
+          "method": "percentile_bootstrap"
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "model_a": "drzewo",
+      "model_b": "dummy",
+      "metric": "f1_macro",
+      "difference": 0.9491,
+      "confidence_interval": {
+        "low": 0.9194,
+        "high": 0.9596,
+        "level": 0.95,
+        "n_resamples": 1000,
+        "seed": 42,
+        "method": "paired_percentile_bootstrap"
+      },
+      "test": {
+        "name": "exact_mcnemar",
+        "a": 173,
+        "b": 326,
+        "c": 0,
+        "d": 1,
+        "p_value": 1.463023860841312e-98,
+        "alpha": 0.05
+      }
+    }
+  ]
+}
