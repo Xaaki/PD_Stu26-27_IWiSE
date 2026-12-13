@@ -64,3 +64,10 @@ streamlit run app.py
 - Przy losowym próbkowaniu jednorodnym klasy o wąskich warunkach (np. `R3`, `R4`) są znacznie rzadsze (25–28 przykładów) niż klasy ogólne (`R7`/`R8` — 864 przykłady), co obniża precyzję estymacji progów liczbowych.
 - Reguły krańcowe `R16_KRAŃCOWA_TARCZA` i `R17_KRAŃCOWY_DYSTANS` nie występują w danych z `wnioskuj_w_przod`, bo wyprzedzają je wcześniejsze reguły `R1`/`R2` i `R5`/`R6`.
 
+### Zadanie Z5 — Walidacja krzyżowa, strojenie i zamrożenie modelu
+- **`ml/strojenie.py`**: przeprowadza `GridSearchCV` (15 kombinacji: `max_depth ∈ {3, 4, 5, 6, None}`, `min_samples_leaf ∈ {1, 3, 5}`) ze schematem `StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)` i metryką wyboru `f1_macro` wyłącznie na zbiorze treningowym (`2000` przypadków; zbiór testowy `500` pozostaje nieużywany do Z6).
+- **Wyniki (`ml/wyniki_cv.csv`)**: `max_depth=3` (`0.4449 ± 0.0011`) i `max_depth=4` (`0.7319 ± 0.0027`) są niedouczone; od `max_depth=5` wyniki stabilizują się na `0.9938 ± 0.0062` (remis dla `max_depth ∈ {5, 6, None}` i `min_samples_leaf ∈ {1, 3, 5}`).
+- **Raport out-of-fold**: `macro-F1 = 0.9938`, `balanced accuracy = 0.9931` (tylko 4 pomyłki graniczne na 2000 przypadków). Najsłabsza klasa: `PIP_0SYS_4ENG_2WEP` (`F1 = 0.9722`, `support = 36`, ROC OvR `AUC = 0.9859` w `ml/roc.png`).
+- **Zamrożony model (`ml/model.joblib`, `ml/model_info.json`)**: wybrano `DecisionTreeClassifier(criterion="gini", max_depth=5, min_samples_leaf=1, random_state=42)` (rzeczywista głębokość `5`, `14` liści). Przy remisie `macro-F1` w CV wybrano najprostsze drzewo (najmniejsze `max_depth = 5`), które w pełni odtwarza strukturę reguł bez zbędnego rozrostu i ryzyka przeuczenia.
+
+

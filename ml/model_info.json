@@ -1,0 +1,283 @@
+{
+  "metryka_wyboru": "f1_macro",
+  "schemat_walidacji": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)",
+  "najlepsze_parametry": {
+    "criterion": "gini",
+    "max_depth": 5,
+    "min_samples_leaf": 1,
+    "random_state": 42
+  },
+  "rzeczywista_glebokosc": 5,
+  "liczba_lisci": 14,
+  "cv_macro_f1_srednia": 0.9938,
+  "cv_macro_f1_odch": 0.0062,
+  "trening_macro_f1_srednia": 1.0,
+  "oof_macro_f1": 0.9938,
+  "oof_balanced_accuracy": 0.9931,
+  "liczba_przykladow_treningowych": 2000,
+  "klasy": [
+    "PIP_0SYS_4ENG_2WEP",
+    "PIP_1SYS_1ENG_4WEP",
+    "PIP_1SYS_4ENG_1WEP",
+    "PIP_2SYS_0ENG_4WEP",
+    "PIP_2SYS_1ENG_3WEP",
+    "PIP_2SYS_2ENG_2WEP",
+    "PIP_2SYS_3ENG_1WEP",
+    "PIP_2SYS_4ENG_0WEP",
+    "PIP_3SYS_1ENG_2WEP",
+    "PIP_3SYS_2ENG_1WEP",
+    "PIP_3SYS_3ENG_0WEP",
+    "PIP_4SYS_1ENG_1WEP"
+  ],
+  "roc": {
+    "klasa_dodatnia": "PIP_0SYS_4ENG_2WEP",
+    "strategia": "one-vs-rest",
+    "support": 36,
+    "zbior": "CV out-of-fold (trening)",
+    "auc": 0.9859
+  },
+  "raport_klas_oof": {
+    "PIP_0SYS_4ENG_2WEP": {
+      "precision": 0.9722,
+      "recall": 0.9722,
+      "f1": 0.9722,
+      "support": 36
+    },
+    "PIP_1SYS_1ENG_4WEP": {
+      "precision": 0.9949,
+      "recall": 0.9949,
+      "f1": 0.9949,
+      "support": 195
+    },
+    "PIP_1SYS_4ENG_1WEP": {
+      "precision": 1.0,
+      "recall": 0.9959,
+      "f1": 0.9979,
+      "support": 243
+    },
+    "PIP_2SYS_0ENG_4WEP": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    "PIP_2SYS_1ENG_3WEP": {
+      "precision": 1.0,
+      "recall": 0.9545,
+      "f1": 0.9767,
+      "support": 22
+    },
+    "PIP_2SYS_2ENG_2WEP": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 332
+    },
+    "PIP_2SYS_3ENG_1WEP": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 112
+    },
+    "PIP_2SYS_4ENG_0WEP": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 691
+    },
+    "PIP_3SYS_1ENG_2WEP": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 123
+    },
+    "PIP_3SYS_2ENG_1WEP": {
+      "precision": 0.9796,
+      "recall": 1.0,
+      "f1": 0.9897,
+      "support": 48
+    },
+    "PIP_3SYS_3ENG_0WEP": {
+      "precision": 0.989,
+      "recall": 1.0,
+      "f1": 0.9945,
+      "support": 90
+    },
+    "PIP_4SYS_1ENG_1WEP": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 88
+    }
+  },
+  "macierz_pomylek_oof": [
+    [
+      35,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      194,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      242,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      20,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      21,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      332,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      112,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      691,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      123,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      48,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      90,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      88
+    ]
+  ]
+}
